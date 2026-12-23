@@ -1,0 +1,69 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mini E-Commerce</title>
+    <link rel="stylesheet" href="{% static 'shop/style.css' %}">
+    <script src="{% static 'shop/cart.js' %}"></script>
+</head>
+<body>
+
+<header>
+    <h2>ShopEasy</h2>
+    <div>
+        <a href="/">Home</a>
+        <button onclick="showCart()">
+            Cart (<span id="cart-count">0</span>)
+        </button>
+    </div>
+</header>
+
+<section class="hero">
+    <h1>Welcome to ShopEasy</h1>
+    <p>Find your favourite products here!</p>
+</section>
+
+<h2 class="heading">Our Products</h2>
+
+<div class="products">
+
+    {% for product in products %}
+    <div class="card">
+
+        <img src="{{ product.image }}" alt="{{ product.name }}">
+
+        <h3>{{ product.name }}</h3>
+
+        <p>{{ product.category }}</p>
+
+        <h3>₹{{ product.price }}</h3>
+
+        <a href="{% url 'detail' product.id %}">
+            View Details
+        </a>
+
+        <button onclick="addToCart(
+            {{ product.id }},
+            '{{ product.name }}',
+            {{ product.price }}
+        )">
+            Add to Cart
+        </button>
+
+    </div>
+    {% endfor %}
+
+</div>
+
+<div id="cart-box" class="cart-box">
+    <button onclick="hideCart()">Close X</button>
+    <h2>Shopping Cart</h2>
+    <div id="cart-items"></div>
+    <h3>Total: ₹<span id="cart-total">0</span></h3>
+</div>
+
+<script src="{% static 'shop/cart.js' %}"></script>
+
+</body>
+</html>
